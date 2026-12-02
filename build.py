@@ -437,7 +437,7 @@ for fp in sorted(f for f in glob.glob(f'{OUT}/*.html') if not os.path.basename(f
 today = datetime.date.today().isoformat()
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u,c,p in pages) + '</urlset>\n')
-open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /s?\nDisallow: /_server-islands/\n\nSitemap: {SITE}/sitemap.xml\n')
+open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /s?\nDisallow: /*?checkin=\nDisallow: /*?search_id=\nDisallow: /_server-islands/\n\nSitemap: {SITE}/sitemap.xml\n')
 print('seo ok', len(pages))
 
 open(f'{OUT}/llms.txt','w').write("""# Southern Hospitality Group
