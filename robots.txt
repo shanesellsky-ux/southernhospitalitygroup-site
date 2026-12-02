@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /search
 Disallow: /s?
+Disallow: /*?checkin=
+Disallow: /*?search_id=
 Disallow: /_server-islands/
 
 Sitemap: https://www.southernhospitalitygroup.co/sitemap.xml
