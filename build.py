@@ -188,7 +188,7 @@ def home():
         rng = f'sleep {min(gs)} to {max(gs)}' if n > 1 else f'sleeps {gs[0]}'
         h += f'''<a class="mk {'rev' if i%2 else ''}" href="{mk}.html"><div class="mph">{('<video autoplay muted loop playsinline poster="img/'+m['hero']+'" src="video/bourbon-street-loop.mp4"></video>') if mk=='bourbon-trail' else ('<img loading="lazy" src="img/'+m['hero']+'" alt="'+E(m['name'])+'">')}</div>
 <div class="mt"><span class="num">0{i+1} · {E(m['kicker'].upper())}</span><h3>{E(m['name'])}</h3><p>{E(m['blurb'])}</p><span class="meta">{n} {'homes' if n>1 else 'home'} · {rng}</span><span class="go">Explore {E(m['name'])} →</span></div></a>'''
-    h += '<div class="guides"><span>Trip guides:</span><a href="large-group-rentals.html">Large groups (8 to 19)</a><a href="buffalo-trace-lodging.html">Near Buffalo Trace</a><a href="red-river-gorge.html">Gorge cabins with hot tubs</a><a href="bourbon-trail.html">Frankfort &amp; Bourbon Trail</a><a href="herrington-lake.html">Lake house with a dock</a></div>'
+    h += '<div class="guides"><span>Trip guides:</span><a href="large-group-rentals.html">Large groups (8 to 19)</a><a href="buffalo-trace-lodging.html">Stay near Buffalo Trace</a><a href="red-river-gorge.html">Gorge cabins with hot tubs</a><a href="bourbon-trail.html">Frankfort &amp; Bourbon Trail</a><a href="herrington-lake.html">Lake house with a dock</a></div>'
     h += '</div></section><section class="sec alt" id="homes"><div class="wrap"><p class="kick">ALL 8 HOMES</p><h2>Find your stay.</h2>'
     h += '<div class="filters"><button class="on" data-f="all">All</button><button data-f="red-river-gorge">Red River Gorge</button><button data-f="bourbon-trail">Bourbon Trail</button><button data-f="herrington-lake">Herrington Lake</button><button data-f="pets">Pet friendly</button><button data-f="big">Groups of 8+</button></div><div class="grid" id="hg">'
     for k, p in P.items():
@@ -250,6 +250,10 @@ def guide(slug):
         for k in g['homes']:
             for n, t in P[k]['rev'][:2 if len(g['homes'])>1 else 3]: h += quote(n, t, k)
         h += '</div></div></section>'
+    if slug == 'red-river-gorge':
+        town = TOWN['gorge']
+        def href_g(n): return SITES.get(n) or 'https://www.google.com/maps/search/?api=1&query=' + quote_plus(QUERY.get(n, f'{n} {town}'))
+        h += '<section class="sec"><div class="wrap"><p class="kick">NEARBY</p><h2>Things to do and eat near the cabins</h2><ul class="fav">' + ''.join(f'<li><b><a href="{E(href_g(n))}" target="_blank" rel="noopener">{E(n)}</a></b><span>{E(d)}</span><em>{E(t)}</em></li>' for n,d,t in LOCAL['bootleggers']['do'][:5]) + '</ul></div></section>'
     h += FOOT
     return h
 
