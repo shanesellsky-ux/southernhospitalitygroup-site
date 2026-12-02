@@ -54,8 +54,8 @@ BOOK_Q = ('Can I book directly instead of through Airbnb or Vrbo?',
 # Destination and guide pages. 'col' = extra column for the comparison table.
 G = {
  'red-river-gorge': dict(
-   title='Red River Gorge Cabin Rentals with Hot Tubs | Book Direct',
-   desc='Three pet-friendly Red River Gorge cabins near Slade and Natural Bridge, each with a private hot tub, fire pit and free EV charger. Sleep 5 to 8. Book direct.',
+   title='Pet-Friendly Red River Gorge Cabins with Hot Tubs',
+   desc='Private hot tubs and fire pits at three pet-friendly cabins about 10 minutes from Slade. Sleep 5 to 8. Book direct.',
    h1='Red River Gorge cabin rentals', kicker='Stanton · Slade · Rosslyn', hero='bootleggers/15.jpg',
    sub='Three cabins in the woods about 10 minutes from Slade. Every one has a private hot tub, a fire pit and free EV charging.',
    homes=['bootleggers', 'trinity', 'neo'],
