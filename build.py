@@ -253,7 +253,7 @@ def guide(slug):
     if slug == 'red-river-gorge':
         town = TOWN['gorge']
         def href_g(n): return SITES.get(n) or 'https://www.google.com/maps/search/?api=1&query=' + quote_plus(QUERY.get(n, f'{n} {town}'))
-        h += '<section class="sec"><div class="wrap"><p class="kick">NEARBY</p><h2>Things to do and eat near the cabins</h2><ul class="fav">' + ''.join(f'<li><b><a href="{E(href_g(n))}" target="_blank" rel="noopener">{E(n)}</a></b><span>{E(d)}</span><em>{E(t)}</em></li>' for n,d,t in LOCAL['bootleggers']['do'][:5]) + '</ul></div></section>'
+        h += '<section class="sec"><div class="wrap"><p class="kick">NEARBY</p><h2>Things to do near the cabins</h2><ul class="fav">' + ''.join(f'<li><b><a href="{E(href_g(n))}" target="_blank" rel="noopener">{E(n)}</a></b><span>{E(d)}</span><em>{E(t)}</em></li>' for n,d,t in LOCAL['bootleggers']['do'][:5]) + '</ul></div></section>'
     h += FOOT
     return h
 
